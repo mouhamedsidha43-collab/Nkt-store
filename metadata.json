@@ -1,0 +1,6 @@
+{
+  "name": "متجر نواكشوط للتطبيقات",
+  "description": "متجر نواكشوط للتطبيقات - اشترِ تطبيقك الجاهز أو صمم فكرتك الخاصة واحسب تكلفتها فورا.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

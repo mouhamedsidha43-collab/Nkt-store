@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>إعلان النبض الموريتاني — شركة موريتانيا للتطبيقات (30 ثانية)</title>
+    <style>
+      :root {
+        --emerald: #006233;
+        --emerald-dark: #003d1f;
+        --obsidian: #04170e;
+        --gold: #ffc400;
+        --gold-soft: #ffe066;
+        --red: #d01c1f;
+        --blue: #1d4ed8;
+        --light: #f5f8f6;
+        --ink: #0a1d13;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        background: #020c07;
+        font-family: "Cairo", "Alexandria", system-ui, -apple-system, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        color: #ffffff;
+      }
+      .stage {
+        position: relative;
+        width: min(100vw, 56.25vh);
+        height: min(100vh, 177.7778vw);
+        background: var(--obsidian);
+        overflow: hidden;
+        border-radius: 22px;
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+      }
+      @media (max-width: 520px) {
+        .stage {
+          width: 100vw;
+          height: 100vh;
+          border-radius: 0;
+        }
+      }
+      .tricolor {
+        position: absolute;
+        top: 0;
+        inset-inline: 0;
+        height: 7px;
+        display: flex;
+        z-index: 40;
+      }
+      .tricolor span:nth-child(1),
+      .tricolor span:nth-child(5) {
+        width: 18%;
+        background: var(--red);
+      }
+      .tricolor span:nth-child(2),
+      .tricolor span:nth-child(4) {
+        width: 27%;
+        background: var(--emerald);
+      }
+      .tricolor span:nth-child(3) {
+        width: 10%;
+        background: var(--gold);
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        padding: 34px 24px 72px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+        transition:
+          opacity 360ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+        pointer-events: none;
+      }
+      .scene.active {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+      .s1 {
+        background: var(--obsidian);
+      }
+      .s2 {
+        background: var(--gold);
+        color: var(--ink);
+      }
+      .s3 {
+        background: var(--light);
+        color: var(--ink);
+      }
+      .s4 {
+        background: var(--emerald);
+      }
+      .s5 {
+        background: radial-gradient(circle at 50% 42%, #00592e 0%, var(--obsidian) 72%);
+      }
+      .crest {
+        width: 68px;
+        height: 68px;
+        border-radius: 18px;
+        background: var(--emerald);
+        border: 2.5px solid var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 8px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      }
+      .title {
+        margin-top: 16px;
+        text-align: center;
+        font-size: clamp(21px, 4.8vw, 27px);
+        font-weight: 900;
+        line-height: 1.3;
+      }
+      .subtitle {
+        margin-top: 6px;
+        text-align: center;
+        font-size: clamp(13px, 3vw, 15px);
+        font-weight: 700;
+        opacity: 0.9;
+      }
+      .phone {
+        margin-top: 18px;
+        width: 88%;
+        flex: 1;
+        background: #072215;
+        border: 4px solid var(--gold);
+        border-radius: 34px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+        transform: translateY(48px);
+        opacity: 0;
+        transition: all 520ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+      }
+      .scene.active .phone {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .phone-screen {
+        flex: 1;
+        background: var(--light);
+        border-radius: 24px;
+        padding: 14px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .mini-card {
+        border-radius: 16px;
+        padding: 12px 14px;
+        color: #fff;
+        opacity: 0;
+        transform: scale(0.86) translateY(14px);
+        transition: all 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .mini-card.show {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+      .grid-30 {
+        margin-top: 16px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .tile {
+        background: #fff;
+        border-radius: 16px;
+        padding: 11px 6px;
+        text-align: center;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        opacity: 0;
+        transform: translateY(20px) scale(0.85);
+        transition: all 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .tile.show {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      .tile.dim {
+        opacity: 0.32;
+      }
+      .tile-icon {
+        width: 34px;
+        height: 34px;
+        margin: 0 auto 6px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .spotlight {
+        margin-top: 14px;
+        width: 100%;
+        border-radius: 20px;
+        background: var(--obsidian);
+        border: 2px solid #fff;
+        padding: 14px;
+        color: #fff;
+        opacity: 0;
+        transform: translateY(16px);
+        transition: all 360ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .spotlight.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .form-box {
+        margin-top: 18px;
+        width: 100%;
+        background: #fff;
+        border: 1.5px solid #d4e2da;
+        border-radius: 22px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .quote-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 340ms ease;
+      }
+      .quote-grid.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .white-bar-card {
+        margin-top: 18px;
+        width: 100%;
+        background: var(--emerald-dark);
+        border: 1.5px solid rgba(255, 255, 255, 0.28);
+        border-radius: 20px;
+        padding: 16px;
+      }
+      .white-track {
+        margin-top: 10px;
+        height: 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 2.5px;
+        overflow: hidden;
+      }
+      .white-fill {
+        height: 100%;
+        width: 1%;
+        border-radius: 999px;
+        background: #ffffff;
+        box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+      }
+      .track-card {
+        margin-top: 12px;
+        width: 100%;
+        background: #fff;
+        color: var(--ink);
+        border-radius: 18px;
+        padding: 14px;
+      }
+      .steps-4 {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+      .step-box {
+        border-radius: 10px;
+        padding: 8px 4px;
+        text-align: center;
+        font-size: 11px;
+        font-weight: 800;
+        background: #e2e8f0;
+        color: #475569;
+        transition: all 240ms ease;
+      }
+      .step-box.done {
+        background: var(--emerald);
+        color: #fff;
+      }
+      .hud {
+        position: absolute;
+        bottom: 12px;
+        inset-inline: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        z-index: 50;
+      }
+      .hud-btn {
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(4, 23, 14, 0.85);
+        color: #fff;
+        padding: 8px 13px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .hud-progress {
+        flex: 1;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.2);
+        overflow: hidden;
+      }
+      .hud-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--gold);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage" aria-label="إعلان شركة موريتانيا للتطبيقات 30 ثانية">
+      <div class="tricolor">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <!-- Scene 1 -->
+      <section id="s1" class="scene s1 active">
+        <div class="crest">
+          <svg width="38" height="38" viewBox="0 0 60 60" aria-hidden="true">
+            <path d="M30 8 L32.2 14.5 L39 14.5 L33.5 18.5 L35.6 25 L30 21 L24.4 25 L26.5 18.5 L21 14.5 L27.8 14.5 Z" fill="#FFC400"/>
+            <path d="M12 28 A18 18 0 0 0 48 28 A20 13 0 0 1 12 28 Z" fill="#FFC400"/>
+          </svg>
+        </div>
+        <h1 class="title" style="color: #ffc400">مشروعك يستحق تطبيقاً باسمك</h1>
+        <p class="subtitle">شركة موريتانيا للتطبيقات</p>
+
+        <div class="phone">
+          <div class="phone-screen">
+            <div style="text-align: center; font-size: 13px; font-weight: 900; color: #006233">
+              المتجر الموريتاني الرسمي
+            </div>
+            <div class="mini-card" data-at="1.1" style="background: #006233">
+              <div style="font-size: 15px; font-weight: 900">تطبيقات جاهزة</div>
+              <div style="font-size: 11px; opacity: 0.9">30 تطبيقاً للتشغيل الفوري</div>
+            </div>
+            <div class="mini-card" data-at="1.7" style="background: #ffc400; color: #0a1d13">
+              <div style="font-size: 15px; font-weight: 900">صمّم فكرتك الخاصة</div>
+              <div style="font-size: 11px; opacity: 0.85">تسعير ومدة تسليم لحظية</div>
+            </div>
+            <div class="mini-card" data-at="2.3" style="background: #d01c1f">
+              <div style="font-size: 15px; font-weight: 900">تتبع حالة طلبك</div>
+              <div style="font-size: 11px; opacity: 0.9">متابعة مباشرة خطوة بخطوة</div>
+            </div>
+            <div class="mini-card" data-at="2.9" style="background: #1d4ed8">
+              <div style="font-size: 15px; font-weight: 900">دعم واتساب مباشر</div>
+              <div style="font-size: 11px; opacity: 0.9">فريقنا معك دائماً</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 2 -->
+      <section id="s2" class="scene s2">
+        <h2 class="title">أكثر من 30 تطبيقاً جاهزاً</h2>
+        <p class="subtitle" style="color: #003d1f">تعمل باسم محلك وشعارك في أيام</p>
+        <div class="grid-30" id="grid30"></div>
+        <div class="spotlight" id="spotlight">
+          <div style="font-size: 16px; font-weight: 900; color: #ffc400">تطبيق مطعم جاهز ✓</div>
+          <div style="font-size: 12px; margin-top: 4px; color: #e2e8f0">
+            قائمة طلبات + توصيل + إشعارات فورية · التسليم خلال 3 أيام
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 3 -->
+      <section id="s3" class="scene s3">
+        <h2 class="title">عندك فكرة خاصة؟</h2>
+        <p class="subtitle" style="color: #006233">اكتبها واعرف السعر والمدة فوراً</p>
+        <div class="form-box">
+          <div style="font-size: 13px; font-weight: 900; color: #006233">فكرة تطبيقك</div>
+          <div
+            id="typedIdea"
+            style="
+              min-height: 74px;
+              background: #f8fafc;
+              border: 2px solid #006233;
+              border-radius: 14px;
+              padding: 12px;
+              font-size: 14px;
+              font-weight: 700;
+              color: #0a1d13;
+            "
+          ></div>
+          <div class="quote-grid" id="quoteGrid">
+            <div style="background: #ecfdf5; border-radius: 14px; padding: 12px; text-align: center">
+              <div style="font-size: 11px; font-weight: 800; color: #006233">السعر المقدر</div>
+              <div style="font-size: 18px; font-weight: 900; color: #003d1f; margin-top: 4px">
+                75,000 أوقية
+              </div>
+            </div>
+            <div style="background: #fffbeb; border-radius: 14px; padding: 12px; text-align: center">
+              <div style="font-size: 11px; font-weight: 800; color: #92400e">مدة التسليم</div>
+              <div style="font-size: 18px; font-weight: 900; color: #0a1d13; margin-top: 4px">
+                7 أيام فقط
+              </div>
+            </div>
+          </div>
+          <div
+            style="
+              background: #d01c1f;
+              color: #fff;
+              border-radius: 14px;
+              padding: 12px;
+              text-align: center;
+              font-size: 15px;
+              font-weight: 900;
+            "
+          >
+            اعتماد وإرسال الطلب الآن
+          </div>
+          <div
+            id="stampDone"
+            style="
+              opacity: 0;
+              background: #006233;
+              color: #fff;
+              border-radius: 999px;
+              padding: 10px;
+              text-align: center;
+              font-size: 13px;
+              font-weight: 900;
+              transition: opacity 300ms ease;
+            "
+          >
+            تم تسجيل الطلب وحفظ رقم المتابعة ✓
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 4 -->
+      <section id="s4" class="scene s4">
+        <h2 class="title">تثبيت فوري ومتابعة مباشرة</h2>
+        <p class="subtitle" style="color: #ffc400">تطبيق كامل على هاتفك بدون متصفح</p>
+        <div class="white-bar-card">
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <span style="font-size: 14px; font-weight: 800">تثبيت التطبيق الكامل</span>
+            <span id="pctLabel" style="font-size: 20px; font-weight: 900; color: #ffc400">1%</span>
+          </div>
+          <div class="white-track">
+            <div class="white-fill" id="whiteFill"></div>
+          </div>
+        </div>
+
+        <div class="track-card">
+          <div style="font-size: 14px; font-weight: 900">تتبع حالة الطلب · NKC-2026</div>
+          <div class="steps-4" id="steps4">
+            <div class="step-box done">استلام</div>
+            <div class="step-box">تصميم</div>
+            <div class="step-box">اختبار</div>
+            <div class="step-box">تسليم ✓</div>
+          </div>
+        </div>
+
+        <div class="track-card" style="display: flex; align-items: center; gap: 12px">
+          <div
+            style="
+              width: 44px;
+              height: 44px;
+              border-radius: 12px;
+              background: #16a34a;
+              color: #fff;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-weight: 900;
+              flex-shrink: 0;
+            "
+          >
+            WA
+          </div>
+          <div>
+            <div style="font-size: 14px; font-weight: 900">تواصل مباشر على واتساب</div>
+            <div style="font-size: 12px; color: #047857; font-weight: 700">
+              أهلاً بك! بدأ فريقنا في تجهيز تطبيقك الآن ✓
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 5 -->
+      <section id="s5" class="scene s5" style="justify-content: center; text-align: center">
+        <div
+          style="
+            width: 124px;
+            height: 124px;
+            border-radius: 30px;
+            background: #006233;
+            border: 4px solid #ffc400;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <div style="position: absolute; top: 0; inset-inline: 0; height: 18px; background: #d01c1f; border-bottom: 3px solid #ffc400"></div>
+          <svg width="74" height="74" viewBox="0 0 60 60" style="margin-top: 12px" aria-hidden="true">
+            <path d="M30 8 L32.2 14.5 L39 14.5 L33.5 18.5 L35.6 25 L30 21 L24.4 25 L26.5 18.5 L21 14.5 L27.8 14.5 Z" fill="#FFC400"/>
+            <path d="M12 28 A18 18 0 0 0 48 28 A20 13 0 0 1 12 28 Z" fill="#FFC400"/>
+          </svg>
+        </div>
+        <h2 style="margin-top: 24px; font-size: clamp(24px, 5.5vw, 31px); font-weight: 900">
+          شركة موريتانيا للتطبيقات
+        </h2>
+        <p style="margin-top: 8px; font-size: 18px; font-weight: 800; color: #ffc400">
+          تطبيقك، بأيدٍ موريتانية
+        </p>
+        <div
+          style="
+            margin-top: 24px;
+            background: #ffc400;
+            color: #04170e;
+            padding: 13px 34px;
+            border-radius: 999px;
+            font-size: 17px;
+            font-weight: 900;
+          "
+        >
+          اطلب تطبيقك الآن
+        </div>
+        <p style="margin-top: 14px; font-size: 13px; font-weight: 700; color: #a7f3d0">
+          30 تطبيق جاهز · تنفيذ خاص · تسليم سريع
+        </p>
+      </section>
+
+      <div class="hud">
+        <button class="hud-btn" id="replayBtn" type="button">إعادة العرض ↻</button>
+        <div class="hud-progress"><div class="hud-fill" id="hudFill"></div></div>
+        <button class="hud-btn" id="soundBtn" type="button">تشغيل الصوت 🔊</button>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const TOTAL = 30.0;
+        const CUTS = [0, 5.5, 12.0, 18.5, 24.0, 30.0];
+        const TILES = [
+          {label: 'متجر', color: '#006233'},
+          {label: 'مطعم', color: '#D01C1F'},
+          {label: 'صيدلية', color: '#047857'},
+          {label: 'توصيل', color: '#1D4ED8'},
+          {label: 'عقار', color: '#7C2D12'},
+          {label: 'سيارات', color: '#1E3A8A'},
+          {label: 'عيادة', color: '#0F766E'},
+          {label: 'مدرسة', color: '#6D28D9'},
+          {label: 'فندق', color: '#991B1B'},
+          {label: 'سفر', color: '#0369A1'},
+          {label: 'ملابس', color: '#BE185D'},
+          {label: 'صالون', color: '#4338CA'},
+        ];
+
+        const grid30 = document.getElementById('grid30');
+        TILES.forEach(function (t) {
+          const el = document.createElement('div');
+          el.className = 'tile';
+          el.innerHTML =
+            '<div class="tile-icon" style="background:' +
+            t.color +
+            '"><svg width="18" height="18" viewBox="0 0 60 60"><path d="M12 28 A18 18 0 0 0 48 28 A20 13 0 0 1 12 28 Z" fill="#FFE066"/></svg></div>' +
+            '<div style="font-size:13px;font-weight:900;color:#0A1D13">' +
+            t.label +
+            '</div>';
+          grid30.appendChild(el);
+        });
+
+        const scenes = [
+          document.getElementById('s1'),
+          document.getElementById('s2'),
+          document.getElementById('s3'),
+          document.getElementById('s4'),
+          document.getElementById('s5'),
+        ];
+        const hudFill = document.getElementById('hudFill');
+        const whiteFill = document.getElementById('whiteFill');
+        const pctLabel = document.getElementById('pctLabel');
+        const typedIdea = document.getElementById('typedIdea');
+        const quoteGrid = document.getElementById('quoteGrid');
+        const stampDone = document.getElementById('stampDone');
+        const spotlight = document.getElementById('spotlight');
+        const stepBoxes = Array.from(document.querySelectorAll('#steps4 .step-box'));
+        const miniCards = Array.from(document.querySelectorAll('.mini-card'));
+        const tileEls = Array.from(document.querySelectorAll('#grid30 .tile'));
+        const fullIdea = 'تطبيق متجر إلكتروني مع توصيل سريع ودفع بالواتساب';
+
+        let startTs = performance.now();
+        let rafId = null;
+
+        // Lightweight Web Audio synth on user click
+        let audioCtx = null;
+        let muted = true;
+        let lastBeat = -1;
+        const soundBtn = document.getElementById('soundBtn');
+        const SCALE = [293.66, 369.99, 440, 523.25, 587.33, 440, 392, 329.63];
+
+        function playTone(freq, dur, vol) {
+          if (muted || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        }
+
+        soundBtn.addEventListener('click', function () {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+          muted = !muted;
+          soundBtn.textContent = muted ? 'تشغيل الصوت 🔊' : 'كتم الصوت 🔇';
+        });
+
+        function tick(now) {
+          const elapsed = Math.min(TOTAL, (now - startTs) / 1000);
+          hudFill.style.width = ((elapsed / TOTAL) * 100).toFixed(2) + '%';
+
+          let activeIdx = 4;
+          for (let i = 0; i < CUTS.length - 1; i++) {
+            if (elapsed >= CUTS[i] && elapsed < CUTS[i + 1]) {
+              activeIdx = i;
+              break;
+            }
+          }
+          scenes.forEach(function (sc, idx) {
+            if (idx === activeIdx) sc.classList.add('active');
+            else sc.classList.remove('active');
+          });
+
+          const beat = Math.floor(elapsed / 0.25);
+          if (beat !== lastBeat && elapsed < 29.5) {
+            lastBeat = beat;
+            playTone(SCALE[beat % SCALE.length], 0.22, 0.08);
+          }
+
+          if (activeIdx === 0) {
+            miniCards.forEach(function (mc) {
+              const at = parseFloat(mc.getAttribute('data-at') || '0');
+              if (elapsed >= at) mc.classList.add('show');
+              else mc.classList.remove('show');
+            });
+          } else if (activeIdx === 1) {
+            const lt = elapsed - CUTS[1];
+            tileEls.forEach(function (te, i) {
+              if (lt >= 0.2 + i * 0.1) te.classList.add('show');
+              else te.classList.remove('show');
+              if (lt >= 3.4 && i !== 1) te.classList.add('dim');
+              else te.classList.remove('dim');
+            });
+            if (lt >= 3.4) spotlight.classList.add('show');
+            else spotlight.classList.remove('show');
+          } else if (activeIdx === 2) {
+            const lt = elapsed - CUTS[2];
+            const chars = Math.floor(Math.max(0, Math.min(1, (lt - 0.6) / 2.0)) * fullIdea.length);
+            typedIdea.textContent = fullIdea.slice(0, chars);
+            if (lt >= 2.8) quoteGrid.classList.add('show');
+            else quoteGrid.classList.remove('show');
+            stampDone.style.opacity = lt >= 4.4 ? '1' : '0';
+          } else if (activeIdx === 3) {
+            const lt = elapsed - CUTS[3];
+            const pct = Math.max(1, Math.min(100, Math.round((lt / 2.8) * 99 + 1)));
+            whiteFill.style.width = pct + '%';
+            pctLabel.textContent = pct + '%';
+            const stepIdx = Math.floor(Math.max(0, Math.min(1, (lt - 1.2) / 2.8)) * 3.99);
+            stepBoxes.forEach(function (sb, i) {
+              if (i <= stepIdx) sb.classList.add('done');
+              else sb.classList.remove('done');
+            });
+          }
+
+          if (elapsed < TOTAL) {
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        document.getElementById('replayBtn').addEventListener('click', function () {
+          if (rafId) cancelAnimationFrame(rafId);
+          startTs = performance.now();
+          lastBeat = -1;
+          rafId = requestAnimationFrame(tick);
+        });
+
+        rafId = requestAnimationFrame(tick);
+      })();
+    </script>
+  </body>
+</html>

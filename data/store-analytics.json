@@ -1,0 +1,181 @@
+{
+  "visits": [
+    {
+      "id": "v_1796049240670_46gd2",
+      "createdAt": "2026-11-30T14:34:00.670Z"
+    },
+    {
+      "id": "v_1796050131554_mtl12",
+      "createdAt": "2026-11-30T14:48:51.554Z"
+    },
+    {
+      "id": "v_1796050861181_bzd5m",
+      "createdAt": "2026-11-30T15:01:01.181Z"
+    },
+    {
+      "id": "v_1796141465666_be96x",
+      "createdAt": "2026-12-01T16:11:05.666Z"
+    },
+    {
+      "id": "v_1796144401124_2fquz",
+      "createdAt": "2026-12-01T17:00:01.124Z"
+    },
+    {
+      "id": "v_1796154200626_r4h92",
+      "createdAt": "2026-12-01T19:43:20.626Z"
+    },
+    {
+      "id": "v_1796220123230_7e0ba",
+      "createdAt": "2026-12-02T14:02:03.230Z"
+    },
+    {
+      "id": "v_1796220132265_jgyhn",
+      "createdAt": "2026-12-02T14:02:12.265Z"
+    },
+    {
+      "id": "v_1796220238642_2ufxp",
+      "createdAt": "2026-12-02T14:03:58.642Z"
+    },
+    {
+      "id": "v_1796391393109_6az53",
+      "createdAt": "2026-12-04T13:36:33.109Z"
+    },
+    {
+      "id": "v_1796391451871_v1zuf",
+      "createdAt": "2026-12-04T13:37:31.872Z"
+    },
+    {
+      "id": "v_1796399944141_n48fy",
+      "createdAt": "2026-12-04T15:59:04.141Z"
+    },
+    {
+      "id": "v_1796400487855_9bqot",
+      "createdAt": "2026-12-04T16:08:07.855Z"
+    },
+    {
+      "id": "v_1796400672879_n24zf",
+      "createdAt": "2026-12-04T16:11:12.879Z"
+    },
+    {
+      "id": "v_1796400823994_2zcot",
+      "createdAt": "2026-12-04T16:13:43.994Z"
+    },
+    {
+      "id": "v_1796400866970_mxmh7",
+      "createdAt": "2026-12-04T16:14:26.970Z"
+    },
+    {
+      "id": "v_1796400945425_suwgb",
+      "createdAt": "2026-12-04T16:15:45.425Z"
+    },
+    {
+      "id": "v_1797519548013_jhzn5",
+      "createdAt": "2026-12-17T14:59:08.013Z"
+    },
+    {
+      "id": "v_1797519666693_ud8c6",
+      "createdAt": "2026-12-17T15:01:06.693Z"
+    }
+  ],
+  "installs": [
+    {
+      "id": "inst_1797519548031_tc4jn",
+      "deviceId": "dev_3e80b054351f46ef",
+      "platform": "Android",
+      "deviceLabel": "هاتف أندرويد",
+      "browser": "Chrome",
+      "method": "standalone_launch",
+      "screen": "412×915",
+      "ipMask": "169.254.169.*",
+      "launchCount": 1,
+      "lastActiveAt": "2026-12-17T14:59:08.031Z",
+      "createdAt": "2026-12-17T14:59:08.031Z"
+    }
+  ],
+  "savedAds": [
+    {
+      "id": "signature-30s",
+      "title": "إعلان النبض الموريتاني — نسخة التوقيع (30 ثانية · 9:16)",
+      "subtitle": "إعلان موشن جرافيك فاخر بألوان الهوية الموريتانية: الافتتاحية المضيئة، شبكة 30 تطبيق، طلب الفكرة الخاصة، شريط التثبيت 1%→100% وتتبع NKC مع صوت وموسيقى مدمجة.",
+      "durationLabel": "30 ثانية",
+      "formatLabel": "9:16 عمودي (1080×1920)",
+      "badge": "نسخة التوقيع ★",
+      "videoUrl": "/api/signature-video.mp4",
+      "downloadUrl": "/api/signature-video.mp4?download=1",
+      "interactiveUrl": "/signature",
+      "favorite": true,
+      "archived": false,
+      "createdAt": "2026-12-11T13:15:00.000Z"
+    },
+    {
+      "id": "vector-promo-40s",
+      "title": "إعلان الموشن جرافيك التفاعلي (40 ثانية · 9:16)",
+      "subtitle": "النسخة المعتمدة والمحفوظة: ألوان العلم الموريتاني، عرض 30 تطبيق، نموذج الطلب، تتبع NKC، واتساب، وتجميع الشعار.",
+      "durationLabel": "40 ثانية",
+      "formatLabel": "9:16 عمودي (1080×1920)",
+      "badge": "محفوظ كمفضل ★",
+      "videoUrl": "/api/vector-video.mp4",
+      "downloadUrl": "/api/vector-video.mp4?download=1",
+      "interactiveUrl": "/ad",
+      "favorite": true,
+      "archived": false,
+      "createdAt": "2026-12-11T12:00:00.000Z"
+    },
+    {
+      "id": "journey-45s",
+      "title": "إعلان رحلة العميل الكاملة (45 ثانية)",
+      "subtitle": "تعليق صوتي عربي واضح يوضح اختيار التطبيق الجاهز أو طلب فكرة خاصة ومتابعة التنفيذ.",
+      "durationLabel": "45 ثانية",
+      "formatLabel": "9:16 عمودي (1080×1920)",
+      "badge": "فيديو MP4 جاهز",
+      "videoUrl": "/api/journey-video.mp4",
+      "downloadUrl": "/api/journey-video.mp4?download=1",
+      "interactiveUrl": "/journey",
+      "favorite": false,
+      "archived": false,
+      "createdAt": "2026-12-11T11:00:00.000Z"
+    },
+    {
+      "id": "epic-60s",
+      "title": "الإعلان السينمائي الفاخر (60 ثانية)",
+      "subtitle": "إعلان سينمائي بلمسة صحراوية موريتانية بالأخضر والذهبي مع صوت فخم.",
+      "durationLabel": "60 ثانية",
+      "formatLabel": "9:16 عمودي (1080×1920)",
+      "badge": "فيديو MP4 جاهز",
+      "videoUrl": "/api/epic-video.mp4",
+      "downloadUrl": "/api/epic-video.mp4?download=1",
+      "interactiveUrl": "/epic",
+      "favorite": false,
+      "archived": false,
+      "createdAt": "2026-12-11T10:00:00.000Z"
+    }
+  ],
+  "ideas": [
+    {
+      "id": "idea_1796400851337_plcn7",
+      "idea": "3812atar07",
+      "matchedCategory": "تطبيق متوسط مخصص",
+      "price": 85000,
+      "days": 10,
+      "ordered": false,
+      "createdAt": "2026-12-04T16:14:11.337Z"
+    }
+  ],
+  "orders": [],
+  "users": [],
+  "promo": {
+    "id": "independence-day-10k",
+    "title": "بمناسبة عيد الاستقلال الوطني",
+    "subtitle": "خصم 10,000 أوقية على جميع التطبيقات لمدة 3 أيام فقط",
+    "discountAmount": 10000,
+    "startedAt": "2026-11-27T12:40:00.000Z",
+    "expiresAt": "2026-11-30T12:40:00.000Z",
+    "enabled": false
+  },
+  "appOverrides": {},
+  "adminPasscodeHash": "8f66c3579e078b4f1029fe96c9c2d3b9:c018da3dae820ff66b90d4554fbcf3153e94cd74ba726906726d0d35e0fee7d8134639b61f8653266ae83fb47728277a7cf5a3646db1825c2d683ab7dbbd3045",
+  "deviceLockEnabled": false,
+  "trustedDeviceHashes": [],
+  "blockedIps": [],
+  "securityEvents": []
+}

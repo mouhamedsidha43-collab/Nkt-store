@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>شركة موريتانيا للتطبيقات — برومو موشن جرافيك (40 ثانية)</title>
+  <style>
+    :root {
+      --emerald: #006B3C;
+      --emerald-dark: #004728;
+      --gold: #FFC400;
+      --gold-soft: #FFE169;
+      --red: #C8102E;
+      --blue: #1D4ED8;
+      --white: #FFFFFF;
+      --ink: #0B2418;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: #06130D;
+      color: var(--white);
+      font-family: 'Cairo', 'Tajawal', 'Noto Kufi Arabic', 'Segoe UI', Tahoma, sans-serif;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      gap: 10px;
+    }
+
+    /* 9:16 Vertical Motion Stage */
+    .stage-wrap {
+      position: relative;
+      height: min(86vh, calc(100vw * 16 / 9));
+      aspect-ratio: 9 / 16;
+      max-width: 100%;
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--gold);
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.72), 0 0 0 2px rgba(255, 196, 0, 0.35);
+      user-select: none;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px 52px;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+    .scene.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Clean 2D Vector Background Ornaments */
+    .bg-dots, .bg-rings {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .headline {
+      position: relative;
+      z-index: 6;
+      text-align: center;
+      font-weight: 900;
+      font-size: clamp(22px, 5.2vw, 31px);
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      margin-bottom: 18px;
+      will-change: transform, opacity;
+    }
+
+    .sub-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    /* Magical Sparkle Stars Layer */
+    .sparkle-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    .spark {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      will-change: transform, opacity;
+    }
+
+    /* Sliding Geometric Wipe Curtains */
+    .wipe-curtain {
+      position: absolute;
+      inset: -10%;
+      z-index: 25;
+      pointer-events: none;
+      display: flex;
+      will-change: transform;
+      transform: translateX(130%);
+    }
+
+    .wipe-band {
+      height: 100%;
+      transform: skewX(-12deg);
+    }
+
+    /* ================= SCENE 1: Gold BG + Phone + 4 Cards ================= */
+    #scene1 {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .phone-frame {
+      position: relative;
+      z-index: 5;
+      width: 78%;
+      max-width: 280px;
+      background: #071910;
+      border-radius: 34px;
+      padding: 11px;
+      box-shadow: 0 22px 45px rgba(11, 36, 24, 0.35);
+      border: 4px solid var(--white);
+      will-change: transform, opacity;
+    }
+
+    .phone-screen {
+      background: #F4F7F5;
+      border-radius: 24px;
+      padding: 14px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 335px;
+    }
+
+    .phone-notch {
+      width: 68px;
+      height: 10px;
+      background: #071910;
+      border-radius: 99px;
+      margin: 0 auto 4px;
+    }
+
+    .phone-brand-mini {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--emerald);
+      margin-bottom: 2px;
+    }
+
+    .app-card-4 {
+      border-radius: 15px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--white);
+      font-weight: 900;
+      font-size: 14px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+      will-change: transform, opacity;
+    }
+
+    .card-green { background: var(--emerald); }
+    .card-gold { background: var(--gold); color: var(--ink); }
+    .card-red { background: var(--red); }
+    .card-blue { background: var(--blue); }
+
+    /* ================= SCENE 2: Green BG + 30 Icons Grid + Tap ================= */
+    #scene2 {
+      background: var(--emerald);
+      color: var(--white);
+    }
+
+    .grid-stage {
+      position: relative;
+      z-index: 5;
+      width: 92%;
+      max-width: 330px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 196, 0, 0.38);
+      border-radius: 24px;
+      padding: 14px;
+    }
+
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .mini-app {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.18);
+      will-change: transform, opacity;
+      position: relative;
+    }
+
+    .mini-app.featured {
+      background: var(--gold);
+      box-shadow: 0 0 0 3px var(--white), 0 10px 22px rgba(0, 0, 0, 0.35);
+      z-index: 3;
+    }
+
+    .finger-cursor {
+      position: absolute;
+      z-index: 12;
+      width: 44px;
+      height: 44px;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .tap-ring {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      border: 4px solid var(--gold);
+      z-index: 10;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .opened-app-card {
+      position: absolute;
+      inset: 12px;
+      z-index: 11;
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+      will-change: transform, opacity;
+    }
+
+    .price-tag {
+      background: var(--emerald);
+      color: var(--white);
+      padding: 7px 16px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    /* ================= SCENE 3: Gold BG + Self-building Form ================= */
+    #scene3 {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .form-card {
+      position: relative;
+      z-index: 5;
+      width: 90%;
+      max-width: 315px;
+      background: var(--white);
+      border-radius: 26px;
+      padding: 20px 18px;
+      box-shadow: 0 22px 42px rgba(11, 36, 24, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      will-change: transform, opacity;
+    }
+
+    .form-field {
+      border: 2px solid #D9E4DD;
+      background: #F6F9F7;
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: right;
+      will-change: transform, opacity;
+    }
+
+    .form-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--emerald);
+      margin-bottom: 3px;
+    }
+
+    .form-value {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      min-height: 20px;
+    }
+
+    .send-btn {
+      background: var(--emerald);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 13px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: 0 10px 20px rgba(0, 107, 60, 0.28);
+      will-change: transform;
+    }
+
+    .form-success-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--emerald);
+      border-radius: 26px;
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+      will-change: transform, opacity;
+    }
+
+    .check-badge {
+      width: 78px;
+      height: 78px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= SCENE 4: Red BG + Package 4-Step Track ================= */
+    #scene4 {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .track-card {
+      position: relative;
+      z-index: 5;
+      width: 92%;
+      max-width: 330px;
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 26px;
+      padding: 22px 16px;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .order-code-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFF6D6;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .progress-track-wrap {
+      position: relative;
+      padding: 28px 6px 8px;
+    }
+
+    .track-rail {
+      position: relative;
+      height: 8px;
+      background: #E4EBE7;
+      border-radius: 99px;
+      margin: 0 18px;
+    }
+
+    .track-fill {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--emerald);
+      border-radius: 99px;
+      width: 0%;
+    }
+
+    .package-mover {
+      position: absolute;
+      top: -6px;
+      width: 44px;
+      height: 44px;
+      margin-right: -22px;
+      z-index: 6;
+      will-change: right, transform;
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .step-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #DCE5DF;
+      color: #4B5E53;
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .step-node.done .step-dot {
+      background: var(--emerald);
+      color: var(--white);
+      transform: scale(1.15);
+    }
+
+    .step-label {
+      font-size: 12px;
+      font-weight: 900;
+      color: #5E7066;
+    }
+
+    .step-node.done .step-label {
+      color: var(--emerald);
+    }
+
+    /* ================= SCENE 5: White BG + WhatsApp Chat ================= */
+    #scene5 {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .wa-stage {
+      position: relative;
+      z-index: 5;
+      width: 92%;
+      max-width: 325px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .wa-pulse-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wa-pulse-ring {
+      position: absolute;
+      width: 82px;
+      height: 82px;
+      border-radius: 999px;
+      background: rgba(0, 107, 60, 0.2);
+      will-change: transform, opacity;
+    }
+
+    .wa-btn {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #006B3C;
+      color: var(--white);
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: 0 14px 28px rgba(0, 107, 60, 0.28);
+    }
+
+    .chat-box {
+      width: 100%;
+      background: #F1F6F3;
+      border: 2px solid #DCE9E1;
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 175px;
+    }
+
+    .bubble {
+      max-width: 86%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.45;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.06);
+      will-change: transform, opacity;
+    }
+
+    .bubble.out {
+      align-self: flex-start;
+      background: var(--emerald);
+      color: var(--white);
+      border-top-right-radius: 4px;
+    }
+
+    .bubble.in {
+      align-self: flex-end;
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--gold);
+      border-top-left-radius: 4px;
+    }
+
+    /* ================= SCENE 6: Emerald BG + Gold Logo Assembly ================= */
+    #scene6 {
+      background: var(--emerald);
+      color: var(--white);
+    }
+
+    .logo-stage {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .logo-svg-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-size: clamp(23px, 5.5vw, 30px);
+      font-weight: 900;
+      color: var(--white);
+      will-change: transform, opacity;
+    }
+
+    .brand-tagline {
+      font-size: clamp(21px, 5vw, 27px);
+      font-weight: 900;
+      color: var(--gold);
+      will-change: transform, opacity;
+    }
+
+    .gold-underline {
+      height: 5px;
+      width: 190px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--red), var(--gold), var(--red));
+      will-change: transform, opacity;
+    }
+
+    /* Minimal HUD Progress + Floating Controls */
+    .hud-top {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .seg-bar {
+      flex: 1;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.32);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .seg-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--white);
+      border-radius: 99px;
+    }
+
+    .hud-bottom {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .hud-btn {
+      pointer-events: auto;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 900;
+      background: rgba(7, 25, 16, 0.72);
+      color: var(--white);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .hud-btn.replay-highlight {
+      background: var(--gold);
+      color: var(--ink);
+      transform: scale(1.06);
+    }
+
+    .time-chip {
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      font-weight: 900;
+      background: rgba(7, 25, 16, 0.65);
+      color: var(--white);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-wrap" id="stage">
+    <!-- Top 6-Scene Story Progress Bar -->
+    <div class="hud-top" id="storyBars">
+      <div class="seg-bar" data-seek="0"><div class="seg-fill"></div></div>
+      <div class="seg-bar" data-seek="6.5"><div class="seg-fill"></div></div>
+      <div class="seg-bar" data-seek="13"><div class="seg-fill"></div></div>
+      <div class="seg-bar" data-seek="19.5"><div class="seg-fill"></div></div>
+      <div class="seg-bar" data-seek="26"><div class="seg-fill"></div></div>
+      <div class="seg-bar" data-seek="32.5"><div class="seg-fill"></div></div>
+    </div>
+
+    <!-- Magical Sparkles Layer -->
+    <div class="sparkle-layer" id="sparkleLayer"></div>
+
+    <!-- SCENE 1: Gold BG -> Phone + 4 Popping Cards -->
+    <section class="scene" id="scene1">
+      <svg class="bg-rings" viewBox="0 0 360 640" preserveAspectRatio="none">
+        <circle cx="180" cy="340" r="190" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" />
+        <circle cx="180" cy="340" r="255" fill="none" stroke="#006B3C" stroke-opacity="0.1" stroke-width="3" stroke-dasharray="10 10" />
+      </svg>
+      <h1 class="headline" id="s1Title">أهلاً بك في شركة موريتانيا للتطبيقات</h1>
+      <div class="phone-frame" id="s1Phone">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="phone-brand-mini">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="11" fill="#006B3C"/>
+              <path d="M7.5 13.5a5 5 0 0 0 9 0 5.4 3.4 0 0 1-9 0Z" fill="#FFC400"/>
+              <polygon points="12,5 12.9,7.6 15.6,7.6 13.4,9.2 14.2,11.8 12,10.2 9.8,11.8 10.6,9.2 8.4,7.6 11.1,7.6" fill="#FFC400"/>
+            </svg>
+            <span>شركة موريتانيا للتطبيقات</span>
+          </div>
+          <div class="app-card-4 card-green" id="s1c0">
+            <span>تطبيقات جاهزة</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2.4" stroke-linecap="round">
+              <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>
+              <rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>
+            </svg>
+          </div>
+          <div class="app-card-4 card-gold" id="s1c1">
+            <span>اطلب تطبيقك</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B2418" stroke-width="2.4" stroke-linecap="round">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+          </div>
+          <div class="app-card-4 card-red" id="s1c2">
+            <span>تتبع حالة طلبك</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2.4" stroke-linecap="round">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+              <path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+            </svg>
+          </div>
+          <div class="app-card-4 card-blue" id="s1c3">
+            <span>تسجيل حساب / دخول</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-4 14.4-4 16 0"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: Green BG -> 30 Bouncing App Icons + Tap & Open -->
+    <section class="scene" id="scene2">
+      <svg class="bg-rings" viewBox="0 0 360 640" preserveAspectRatio="none">
+        <circle cx="40" cy="110" r="95" fill="#FFC400" fill-opacity="0.1"/>
+        <circle cx="320" cy="540" r="130" fill="#FFFFFF" fill-opacity="0.06"/>
+      </svg>
+      <h2 class="headline" id="s2Title" style="color: #FFFFFF;">أكثر من 30 تطبيقاً جاهزاً</h2>
+      <div class="grid-stage">
+        <div class="icons-grid" id="s2Grid"></div>
+        <div class="tap-ring" id="s2Ring" style="opacity:0"></div>
+        <svg class="finger-cursor" id="s2Finger" viewBox="0 0 48 48" fill="none">
+          <path d="M21 8a3 3 0 0 1 6 0v14l3.6-1.4a3 3 0 0 1 3.9 1.9l2.3 7.5a9 9 0 0 1-8.6 11.7H21a9 9 0 0 1-8.4-5.7L9.5 27.5a2.8 2.8 0 0 1 4.9-2.6L21 31V8Z" fill="#FFFFFF" stroke="#0B2418" stroke-width="2.8" stroke-linejoin="round"/>
+        </svg>
+        <div class="opened-app-card" id="s2Opened" style="opacity:0">
+          <div style="width:62px;height:62px;border-radius:18px;background:#FFF4CC;display:flex;align-items:center;justify-content:center;border:2px solid #FFC400;">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L3 20h18L12 2z" fill="#FFC400" stroke="#C8102E" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="11" cy="12" r="1.8" fill="#C8102E"/>
+              <circle cx="14.5" cy="15.5" r="1.6" fill="#C8102E"/>
+              <circle cx="9.5" cy="16.2" r="1.4" fill="#006B3C"/>
+            </svg>
+          </div>
+          <div style="font-size:21px;font-weight:900;color:#006B3C;">تطبيق مطعم جاهز</div>
+          <div style="font-size:13px;font-weight:700;color:#475569;">واجهات طلب وتوصيل مخصصة باسم محلك</div>
+          <div class="price-tag">80,000 أوقية · التسليم 9 أيام</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: Gold BG -> Self-Building Custom Form -->
+    <section class="scene" id="scene3">
+      <svg class="bg-rings" viewBox="0 0 360 640" preserveAspectRatio="none">
+        <rect x="-40" y="90" width="140" height="140" rx="28" fill="#FFFFFF" fill-opacity="0.18" transform="rotate(20 30 160)"/>
+        <rect x="260" y="460" width="130" height="130" rx="28" fill="#006B3C" fill-opacity="0.1" transform="rotate(-15 320 520)"/>
+      </svg>
+      <h2 class="headline" id="s3Title">اطلب تطبيقك الخاص</h2>
+      <div class="form-card" id="s3Form">
+        <div class="form-field" id="s3f1">
+          <div class="form-label">الاسم</div>
+          <div class="form-value" id="s3v1"></div>
+        </div>
+        <div class="form-field" id="s3f2">
+          <div class="form-label">رقم الهاتف</div>
+          <div class="form-value" id="s3v2" dir="ltr" style="text-align:right"></div>
+        </div>
+        <div class="form-field" id="s3f3">
+          <div class="form-label">فكرة التطبيق</div>
+          <div class="form-value" id="s3v3"></div>
+        </div>
+        <div class="send-btn" id="s3Btn">إرسال</div>
+
+        <div class="form-success-overlay" id="s3Done" style="opacity:0">
+          <div class="check-badge" id="s3Check">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#006B3C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div style="font-size:21px;font-weight:900;">تم استلام فكرتك!</div>
+          <div style="font-size:13px;font-weight:700;color:#FFE169;">تقدير السعر والمدة يظهر فوراً</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: Red BG -> Package Moving Along 4-Step Track -->
+    <section class="scene" id="scene4">
+      <svg class="bg-rings" viewBox="0 0 360 640" preserveAspectRatio="none">
+        <circle cx="180" cy="340" r="210" fill="none" stroke="#FFC400" stroke-opacity="0.2" stroke-width="3"/>
+      </svg>
+      <h2 class="headline" id="s4Title" style="color:#FFFFFF;">تابع حالة طلبك</h2>
+      <div class="track-card" id="s4Card">
+        <div class="order-code-box">
+          <span style="color:#006B3C;">رقم الطلب المباشر</span>
+          <span dir="ltr" style="color:#C8102E;font-size:17px;">NKC-5140</span>
+        </div>
+
+        <div class="progress-track-wrap">
+          <div class="track-rail">
+            <div class="track-fill" id="s4Fill"></div>
+            <div class="package-mover" id="s4Pkg">
+              <svg viewBox="0 0 48 48" width="44" height="44">
+                <rect x="4" y="6" width="40" height="36" rx="10" fill="#FFC400" stroke="#0B2418" stroke-width="3"/>
+                <path d="M4 18h40" stroke="#0B2418" stroke-width="2.6"/>
+                <rect x="20" y="6" width="8" height="36" fill="#006B3C"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="steps-row" id="s4Steps">
+            <div class="step-node" data-step="0">
+              <div class="step-dot">1</div>
+              <div class="step-label">استلام</div>
+            </div>
+            <div class="step-node" data-step="1">
+              <div class="step-dot">2</div>
+              <div class="step-label">تصميم</div>
+            </div>
+            <div class="step-node" data-step="2">
+              <div class="step-dot">3</div>
+              <div class="step-label">اختبار</div>
+            </div>
+            <div class="step-node" data-step="3">
+              <div class="step-dot">✓</div>
+              <div class="step-label">تسليم</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;font-size:13px;font-weight:800;color:#006B3C;" id="s4Status">
+          تحديث لحظي من الاستلام حتى التشغيل
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: White BG -> Pulsing WhatsApp + Chat Bubbles -->
+    <section class="scene" id="scene5">
+      <svg class="bg-rings" viewBox="0 0 360 640" preserveAspectRatio="none">
+        <circle cx="300" cy="95" r="85" fill="#006B3C" fill-opacity="0.06"/>
+        <circle cx="55" cy="540" r="105" fill="#FFC400" fill-opacity="0.16"/>
+      </svg>
+      <h2 class="headline" id="s5Title" style="color:#006B3C;">راسلنا على واتساب</h2>
+      <div class="wa-stage">
+        <div class="wa-pulse-wrap">
+          <div class="wa-pulse-ring" id="s5Pulse1"></div>
+          <div class="wa-pulse-ring" id="s5Pulse2"></div>
+          <div class="wa-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8Z"/>
+            </svg>
+            <span dir="ltr">38120095</span>
+          </div>
+        </div>
+
+        <div class="chat-box">
+          <div class="bubble out" id="s5B1">السلام عليكم، أريد إطلاق تطبيق لمشروعي!</div>
+          <div class="bubble in" id="s5B2">وعليكم السلام! فريقنا جاهز لتصميم وبرمجة تطبيقك فوراً ✓✓</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 6: Emerald Green BG -> Gold Shapes Build Logo + Tagline -->
+    <section class="scene" id="scene6">
+      <svg class="bg-rings" viewBox="0 0 360 640" preserveAspectRatio="none">
+        <circle cx="180" cy="270" r="145" fill="none" stroke="#FFC400" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="8 8"/>
+        <circle cx="180" cy="270" r="220" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="2"/>
+      </svg>
+      <div class="logo-stage">
+        <div class="logo-svg-wrap">
+          <svg viewBox="0 0 180 180" width="176" height="176">
+            <circle id="s6Ring" cx="90" cy="90" r="74" fill="#004728" stroke="#FFC400" stroke-width="8" stroke-dasharray="465" stroke-dashoffset="465"/>
+            <path id="s6ArcL" d="M40 90 A50 50 0 0 1 90 40" fill="none" stroke="#C8102E" stroke-width="6" stroke-linecap="round"/>
+            <path id="s6ArcR" d="M140 90 A50 50 0 0 1 90 140" fill="none" stroke="#C8102E" stroke-width="6" stroke-linecap="round"/>
+            <path id="s6Crescent" d="M52 104 A40 40 0 0 0 128 104 A44 26 0 0 1 52 104 Z" fill="#FFC400"/>
+            <polygon id="s6Star" points="90,46 95.5,62.5 113,62.5 99,72.8 104.2,89.5 90,79.5 75.8,89.5 81,72.8 67,62.5 84.5,62.5" fill="#FFC400"/>
+          </svg>
+        </div>
+        <div class="brand-title" id="s6Name">شركة موريتانيا للتطبيقات</div>
+        <div class="gold-underline" id="s6Line"></div>
+        <div class="brand-tagline" id="s6Tag">تطبيقك يبدأ هنا</div>
+      </div>
+    </section>
+
+    <!-- Sliding Multi-Band Vector Wipe Curtain -->
+    <div class="wipe-curtain" id="wipeCurtain">
+      <div class="wipe-band" style="width:18%;background:#C8102E;"></div>
+      <div class="wipe-band" style="width:32%;background:#FFC400;"></div>
+      <div class="wipe-band" style="width:50%;background:#006B3C;"></div>
+    </div>
+
+    <!-- Bottom HUD: Replay + Sound + Clock -->
+    <div class="hud-bottom">
+      <div style="display:flex;gap:6px;pointer-events:auto;">
+        <button class="hud-btn" id="btnReplay" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+          <span>إعادة</span>
+        </button>
+        <button class="hud-btn" id="btnPause" type="button">إيقاف</button>
+        <button class="hud-btn" id="btnAudio" type="button">صوت: يعمل</button>
+      </div>
+      <span class="time-chip" id="timeChip">00:00 / 00:40</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TOTAL = 40.0;
+      const CUTS = [0, 6.5, 13.0, 19.5, 26.0, 32.5, 40.0];
+
+      const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+      const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t), 3);
+      const easeOutBack = (t) => {
+        const x = clamp(t);
+        const c1 = 1.70158, c3 = c1 + 1;
+        return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+      };
+      const easeInOut = (t) => {
+        const x = clamp(t);
+        return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+      };
+
+      // Populate 30 Flat Vector App Icons in Scene 2 (Index 7 = Featured Pizza/Restaurant App)
+      const grid = document.getElementById('s2Grid');
+      const iconColors = ['#006B3C', '#C8102E', '#1D4ED8', '#B45309'];
+      for (let i = 0; i < 30; i++) {
+        const tile = document.createElement('div');
+        tile.className = 'mini-app' + (i === 7 ? ' featured' : '');
+        tile.dataset.idx = String(i);
+        const col = iconColors[i % iconColors.length];
+        if (i === 7) {
+          tile.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 3L4 20h16L12 3z" fill="#C8102E"/><circle cx="12" cy="13" r="1.8" fill="#FFFFFF"/><circle cx="9.8" cy="16.5" r="1.4" fill="#FFC400"/></svg>';
+        } else if (i % 4 === 0) {
+          tile.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="' + col + '" stroke-width="2.4"><rect x="4" y="5" width="16" height="14" rx="4"/><path d="M9 11h6"/></svg>';
+        } else if (i % 4 === 1) {
+          tile.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="' + col + '" stroke-width="2.4"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg>';
+        } else if (i % 4 === 2) {
+          tile.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="' + col + '" stroke-width="2.4"><polygon points="12,3 20,10 17,20 7,20 4,10"/></svg>';
+        } else {
+          tile.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="' + col + '" stroke-width="2.4"><path d="M4 17l5-5 4 4 7-8"/></svg>';
+        }
+        grid.appendChild(tile);
+      }
+
+      // Build 14 Lightweight Vector Magic Sparkles
+      const sparkLayer = document.getElementById('sparkleLayer');
+      const sparks = [];
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        el.setAttribute('viewBox', '0 0 24 24');
+        el.setAttribute('class', 'spark');
+        el.innerHTML = '<path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" fill="' + (i % 2 === 0 ? '#FFFFFF' : '#FFC400') + '"/>';
+        sparkLayer.appendChild(el);
+        sparks.push({
+          el,
+          x: 10 + ((i * 29) % 80),
+          y: 12 + ((i * 37) % 76),
+          phase: i * 0.7,
+          speed: 1.4 + (i % 4) * 0.35
+        });
+      }
+
+      // Pure Web Audio API Sound Effects Engine (zero external assets)
+      let audioCtx = null;
+      let audioMuted = false;
+      const firedCues = new Set();
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function () {});
+        }
+      }
+
+      function playWhoosh() {
+        if (audioMuted || !audioCtx || audioCtx.state !== 'running') return;
+        const len = Math.floor(audioCtx.sampleRate * 0.34);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const bp = audioCtx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.Q.value = 1.4;
+        const now = audioCtx.currentTime;
+        bp.frequency.setValueAtTime(300, now);
+        bp.frequency.exponentialRampToValueAtTime(2200, now + 0.16);
+        bp.frequency.exponentialRampToValueAtTime(420, now + 0.34);
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.11, now + 0.14);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        src.connect(bp); bp.connect(g); g.connect(audioCtx.destination);
+        src.start(now);
+      }
+
+      function playPop(freq) {
+        if (audioMuted || !audioCtx || audioCtx.state !== 'running') return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq * 0.72, now);
+        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.06);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.12, now + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.18);
+      }
+
+      function playMagicChord() {
+        if (audioMuted || !audioCtx || audioCtx.state !== 'running') return;
+        [523.25, 659.25, 783.99, 1046.5].forEach(function (f, idx) {
+          const now = audioCtx.currentTime + idx * 0.055;
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = f;
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.1, now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+          osc.connect(g); g.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 1.15);
+        });
+      }
+
+      function triggerCue(id, fn) {
+        if (!firedCues.has(id)) {
+          firedCues.add(id);
+          fn();
+        }
+      }
+
+      // DOM Handles
+      const scenes = [1, 2, 3, 4, 5, 6].map((n) => document.getElementById('scene' + n));
+      const wipeCurtain = document.getElementById('wipeCurtain');
+      const segFills = Array.from(document.querySelectorAll('.seg-fill'));
+      const timeChip = document.getElementById('timeChip');
+      const btnReplay = document.getElementById('btnReplay');
+      const btnPause = document.getElementById('btnPause');
+      const btnAudio = document.getElementById('btnAudio');
+
+      const s1Title = document.getElementById('s1Title');
+      const s1Phone = document.getElementById('s1Phone');
+      const s1Cards = [0, 1, 2, 3].map((i) => document.getElementById('s1c' + i));
+
+      const s2Title = document.getElementById('s2Title');
+      const s2Tiles = Array.from(document.querySelectorAll('.mini-app'));
+      const s2Finger = document.getElementById('s2Finger');
+      const s2Ring = document.getElementById('s2Ring');
+      const s2Opened = document.getElementById('s2Opened');
+
+      const s3Title = document.getElementById('s3Title');
+      const s3f = [1, 2, 3].map((i) => document.getElementById('s3f' + i));
+      const s3v = [1, 2, 3].map((i) => document.getElementById('s3v' + i));
+      const s3Btn = document.getElementById('s3Btn');
+      const s3Done = document.getElementById('s3Done');
+      const s3Check = document.getElementById('s3Check');
+
+      const s4Title = document.getElementById('s4Title');
+      const s4Fill = document.getElementById('s4Fill');
+      const s4Pkg = document.getElementById('s4Pkg');
+      const s4Steps = Array.from(document.querySelectorAll('#s4Steps .step-node'));
+      const s4Status = document.getElementById('s4Status');
+
+      const s5Title = document.getElementById('s5Title');
+      const s5Pulse1 = document.getElementById('s5Pulse1');
+      const s5Pulse2 = document.getElementById('s5Pulse2');
+      const s5B1 = document.getElementById('s5B1');
+      const s5B2 = document.getElementById('s5B2');
+
+      const s6Ring = document.getElementById('s6Ring');
+      const s6ArcL = document.getElementById('s6ArcL');
+      const s6ArcR = document.getElementById('s6ArcR');
+      const s6Crescent = document.getElementById('s6Crescent');
+      const s6Star = document.getElementById('s6Star');
+      const s6Name = document.getElementById('s6Name');
+      const s6Line = document.getElementById('s6Line');
+      const s6Tag = document.getElementById('s6Tag');
+
+      function renderTimeline(t) {
+        // HUD Clock & 6-Segment Bars
+        const secInt = Math.floor(clamp(t / TOTAL) * TOTAL);
+        timeChip.textContent = '00:' + String(secInt).padStart(2, '0') + ' / 00:40';
+        for (let i = 0; i < 6; i++) {
+          const p = clamp((t - CUTS[i]) / (CUTS[i + 1] - CUTS[i]));
+          segFills[i].style.width = (p * 100).toFixed(1) + '%';
+        }
+
+        // Magic Floating Vector Sparkles
+        for (const sp of sparks) {
+          const wave = (Math.sin(t * sp.speed + sp.phase) + 1) * 0.5;
+          const sc = 0.4 + wave * 0.8;
+          const rot = t * 45 + sp.phase * 40;
+          sp.el.style.left = sp.x + '%';
+          sp.el.style.top = sp.y + '%';
+          sp.el.style.opacity = (0.18 + wave * 0.55).toFixed(2);
+          sp.el.style.transform = 'scale(' + sc.toFixed(2) + ') rotate(' + rot.toFixed(1) + 'deg)';
+        }
+
+        // Active Scene Selection & Whoosh Transition Wipe
+        let activeIdx = 0;
+        for (let i = 0; i < 6; i++) {
+          if (t >= CUTS[i]) activeIdx = i;
+        }
+        scenes.forEach((sc, idx) => sc.classList.toggle('active', idx === activeIdx));
+
+        let wipeX = 130;
+        for (let i = 1; i < 6; i++) {
+          const dist = t - CUTS[i];
+          if (Math.abs(dist) < 0.36) {
+            const wp = (dist + 0.36) / 0.72; // 0..1 across cut
+            wipeX = 130 - easeInOut(wp) * 260;
+            triggerCue('wipe_' + i, playWhoosh);
+          }
+        }
+        wipeCurtain.style.transform = 'translateX(' + wipeX.toFixed(1) + '%)';
+
+        // SCENE 1 (0 - 6.5s)
+        if (activeIdx === 0) {
+          const lt = t;
+          const tp = easeOutCubic(lt / 0.65);
+          s1Title.style.opacity = tp;
+          s1Title.style.transform = 'translateY(' + ((1 - tp) * -28) + 'px)';
+
+          const pp = easeOutBack((lt - 0.25) / 0.85);
+          s1Phone.style.opacity = clamp((lt - 0.25) / 0.4);
+          s1Phone.style.transform = 'translateY(' + ((1 - pp) * 160) + 'px)';
+
+          s1Cards.forEach((card, i) => {
+            const start = 1.15 + i * 0.72;
+            const cp = easeOutBack((lt - start) / 0.55);
+            if (lt >= start) triggerCue('s1c_' + i, () => playPop(440 + i * 110));
+            card.style.opacity = clamp((lt - start) / 0.25);
+            card.style.transform = 'scale(' + clamp(cp, 0.01, 1.1) + ') translateY(' + ((1 - clamp(cp)) * 18) + 'px)';
+          });
+        }
+
+        // SCENE 2 (6.5 - 13.0s)
+        if (activeIdx === 1) {
+          const lt = t - 6.5;
+          const tp = easeOutCubic(lt / 0.55);
+          s2Title.style.opacity = tp;
+          s2Title.style.transform = 'translateY(' + ((1 - tp) * -24) + 'px)';
+
+          s2Tiles.forEach((tile, i) => {
+            const delay = 0.2 + i * 0.055;
+            const p = easeOutBack((lt - delay) / 0.48);
+            const alpha = clamp((lt - delay) / 0.2);
+            tile.style.opacity = alpha;
+            tile.style.transform = 'translateY(' + ((1 - p) * -75) + 'px) scale(' + clamp(p, 0.2, 1.08) + ')';
+          });
+
+          // Finger glides smoothly to tile #7 (row 2 col 3 from RTL)
+          const fx = 165 - easeInOut((lt - 2.2) / 1.0) * 48;
+          const fy = 220 - easeInOut((lt - 2.2) / 1.0) * 145;
+          const fAlpha = clamp((lt - 2.1) / 0.3) * (1 - clamp((lt - 4.2) / 0.25));
+          const tapPress = lt >= 3.35 && lt <= 3.7 ? 0.84 : 1.0;
+          s2Finger.style.opacity = fAlpha;
+          s2Finger.style.left = fx + 'px';
+          s2Finger.style.top = fy + 'px';
+          s2Finger.style.transform = 'scale(' + tapPress + ')';
+
+          if (lt >= 3.4) {
+            triggerCue('s2tap', () => playPop(780));
+            const rp = clamp((lt - 3.4) / 0.75);
+            s2Ring.style.opacity = (1 - rp).toFixed(2);
+            s2Ring.style.left = (fx - 12) + 'px';
+            s2Ring.style.top = (fy - 14) + 'px';
+            s2Ring.style.transform = 'scale(' + (0.4 + rp * 1.6) + ')';
+          } else {
+            s2Ring.style.opacity = 0;
+          }
+
+          if (lt >= 3.75) {
+            const op = easeOutBack((lt - 3.75) / 0.55);
+            s2Opened.style.opacity = clamp((lt - 3.75) / 0.25);
+            s2Opened.style.transform = 'scale(' + clamp(op, 0.4, 1.05) + ')';
+          } else {
+            s2Opened.style.opacity = 0;
+          }
+        }
+
+        // SCENE 3 (13.0 - 19.5s)
+        if (activeIdx === 2) {
+          const lt = t - 13.0;
+          const tp = easeOutCubic(lt / 0.55);
+          s3Title.style.opacity = tp;
+          s3Title.style.transform = 'translateY(' + ((1 - tp) * -24) + 'px)';
+
+          const texts = ['متجر الشاطئ', '38120095', 'تطبيق متجر وتوصيل سريع'];
+          const starts = [0.35, 1.15, 2.05];
+          const spans = [0.75, 0.75, 1.1];
+
+          s3f.forEach((field, idx) => {
+            const fp = easeOutBack((lt - starts[idx]) / 0.45);
+            field.style.opacity = clamp((lt - starts[idx]) / 0.2);
+            field.style.transform = 'translateX(' + ((1 - clamp(fp)) * 40) + 'px)';
+
+            const typedRatio = clamp((lt - (starts[idx] + 0.15)) / spans[idx]);
+            const len = Math.floor(typedRatio * texts[idx].length);
+            s3v[idx].textContent = texts[idx].slice(0, len);
+          });
+
+          const btnPress = lt >= 3.75 && lt <= 4.15 ? 0.92 : 1;
+          s3Btn.style.transform = 'scale(' + btnPress + ')';
+          if (lt >= 3.85) triggerCue('s3send', () => playPop(660));
+
+          if (lt >= 4.1) {
+            triggerCue('s3done', () => playPop(980));
+            const dp = easeOutCubic((lt - 4.1) / 0.4);
+            const cp = easeOutBack((lt - 4.25) / 0.5);
+            s3Done.style.opacity = dp;
+            s3Check.style.transform = 'scale(' + clamp(cp, 0.2, 1.15) + ')';
+          } else {
+            s3Done.style.opacity = 0;
+          }
+        }
+
+        // SCENE 4 (19.5 - 26.0s)
+        if (activeIdx === 3) {
+          const lt = t - 19.5;
+          const tp = easeOutCubic(lt / 0.55);
+          s4Title.style.opacity = tp;
+          s4Title.style.transform = 'translateY(' + ((1 - tp) * -24) + 'px)';
+
+          const progress = easeInOut((lt - 0.5) / 4.6); // 0 -> 100%
+          s4Fill.style.width = (progress * 100).toFixed(1) + '%';
+          s4Pkg.style.right = (progress * 100).toFixed(1) + '%';
+          const bounceY = Math.abs(Math.sin(lt * 8)) * -6 * (progress < 0.99 ? 1 : 0);
+          s4Pkg.style.transform = 'translateY(' + bounceY.toFixed(1) + 'px)';
+
+          const thresholds = [0.05, 0.34, 0.66, 0.96];
+          const statuses = [
+            '١. تم استلام طلبك بنجاح',
+            '٢. جارٍ تصميم الواجهات والهوية',
+            '٣. مرحلة الاختبار والجودة',
+            '٤. مكتمل وجاهز للتسليم ✓'
+          ];
+          let statusTxt = statuses[0];
+          s4Steps.forEach((node, idx) => {
+            const done = progress >= thresholds[idx];
+            node.classList.toggle('done', done);
+            if (done) {
+              statusTxt = statuses[idx];
+              if (idx > 0) triggerCue('s4step_' + idx, () => playPop(520 + idx * 140));
+            }
+          });
+          s4Status.textContent = statusTxt;
+        }
+
+        // SCENE 5 (26.0 - 32.5s)
+        if (activeIdx === 4) {
+          const lt = t - 26.0;
+          const tp = easeOutCubic(lt / 0.55);
+          s5Title.style.opacity = tp;
+          s5Title.style.transform = 'translateY(' + ((1 - tp) * -24) + 'px)';
+
+          const r1 = (lt * 0.95) % 1;
+          const r2 = (lt * 0.95 + 0.5) % 1;
+          s5Pulse1.style.transform = 'scale(' + (0.8 + r1 * 1.15) + ')';
+          s5Pulse1.style.opacity = (1 - r1).toFixed(2);
+          s5Pulse2.style.transform = 'scale(' + (0.8 + r2 * 1.15) + ')';
+          s5Pulse2.style.opacity = (1 - r2).toFixed(2);
+
+          const b1p = easeOutBack((lt - 0.85) / 0.5);
+          if (lt >= 0.85) triggerCue('s5b1', () => playPop(620));
+          s5B1.style.opacity = clamp((lt - 0.85) / 0.25);
+          s5B1.style.transform = 'translateY(' + ((1 - clamp(b1p)) * 24) + 'px) scale(' + clamp(b1p, 0.7, 1.04) + ')';
+
+          const b2p = easeOutBack((lt - 2.65) / 0.5);
+          if (lt >= 2.65) triggerCue('s5b2', () => playPop(880));
+          s5B2.style.opacity = clamp((lt - 2.65) / 0.25);
+          s5B2.style.transform = 'translateY(' + ((1 - clamp(b2p)) * 24) + 'px) scale(' + clamp(b2p, 0.7, 1.04) + ')';
+        }
+
+        // SCENE 6 (32.5 - 40.0s)
+        if (activeIdx === 5) {
+          const lt = t - 32.5;
+          triggerCue('s6chord', playMagicChord);
+
+          const rp = easeOutCubic(lt / 1.4);
+          s6Ring.style.strokeDashoffset = (465 * (1 - rp)).toFixed(1);
+
+          const ap = easeOutCubic((lt - 0.35) / 1.0);
+          s6ArcL.style.opacity = ap;
+          s6ArcL.style.transform = 'rotate(' + ((1 - ap) * -90) + 'deg)';
+          s6ArcL.style.transformOrigin = '90px 90px';
+          s6ArcR.style.opacity = ap;
+          s6ArcR.style.transform = 'rotate(' + ((1 - ap) * 90) + 'deg)';
+          s6ArcR.style.transformOrigin = '90px 90px';
+
+          const cp = easeOutBack((lt - 0.75) / 0.75);
+          s6Crescent.style.opacity = clamp((lt - 0.75) / 0.35);
+          s6Crescent.style.transform = 'scale(' + clamp(cp, 0.2, 1.08) + ')';
+          s6Crescent.style.transformOrigin = '90px 104px';
+
+          const sp = easeOutBack((lt - 1.15) / 0.75);
+          s6Star.style.opacity = clamp((lt - 1.15) / 0.35);
+          s6Star.style.transform = 'scale(' + clamp(sp, 0.1, 1.15) + ') rotate(' + ((1 - clamp(sp)) * 140) + 'deg)';
+          s6Star.style.transformOrigin = '90px 70px';
+
+          const np = easeOutCubic((lt - 1.9) / 0.7);
+          s6Name.style.opacity = np;
+          s6Name.style.transform = 'translateY(' + ((1 - np) * 20) + 'px)';
+
+          const lp = easeOutCubic((lt - 2.35) / 0.65);
+          s6Line.style.opacity = lp;
+          s6Line.style.transform = 'scaleX(' + lp + ')';
+
+          const tp = easeOutBack((lt - 2.75) / 0.7);
+          s6Tag.style.opacity = clamp((lt - 2.75) / 0.35);
+          s6Tag.style.transform = 'translateY(' + ((1 - clamp(tp)) * 22) + 'px) scale(' + clamp(tp, 0.85, 1.05) + ')';
+        }
+
+        btnReplay.classList.toggle('replay-highlight', t >= TOTAL - 0.2);
+      }
+
+      // Unified JS Playback Loop (Auto-plays immediately on load)
+      let currentT = 0;
+      let playing = true;
+      let lastPerf = performance.now();
+
+      function tick(now) {
+        const dt = (now - lastPerf) / 1000;
+        lastPerf = now;
+        if (playing) {
+          currentT = Math.min(TOTAL, currentT + dt);
+          renderTimeline(currentT);
+          if (currentT >= TOTAL) {
+            playing = false;
+            btnPause.textContent = 'تشغيل';
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function replayFromStart() {
+        ensureAudio();
+        firedCues.clear();
+        currentT = 0;
+        playing = true;
+        lastPerf = performance.now();
+        btnPause.textContent = 'إيقاف';
+        renderTimeline(0);
+      }
+
+      btnReplay.addEventListener('click', replayFromStart);
+
+      btnPause.addEventListener('click', function () {
+        ensureAudio();
+        if (currentT >= TOTAL - 0.05) {
+          replayFromStart();
+          return;
+        }
+        playing = !playing;
+        lastPerf = performance.now();
+        btnPause.textContent = playing ? 'إيقاف' : 'تشغيل';
+      });
+
+      btnAudio.addEventListener('click', function () {
+        ensureAudio();
+        audioMuted = !audioMuted;
+        btnAudio.textContent = audioMuted ? 'صوت: مكتوم' : 'صوت: يعمل';
+      });
+
+      document.getElementById('stage').addEventListener('pointerdown', ensureAudio, { once: true });
+
+      document.querySelectorAll('.seg-bar').forEach(function (bar) {
+        bar.addEventListener('click', function () {
+          ensureAudio();
+          firedCues.clear();
+          currentT = parseFloat(bar.dataset.seek || '0');
+          playing = true;
+          lastPerf = performance.now();
+          btnPause.textContent = 'إيقاف';
+          renderTimeline(currentT);
+        });
+      });
+
+      renderTimeline(0);
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
