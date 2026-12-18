@@ -307,7 +307,7 @@ export async function prepareAppForInstall(): Promise<void> {
 
   if ('caches' in window) {
     try {
-      const cache = await caches.open('mauritania-apps-v9');
+      const cache = await caches.open('mauritania-apps-v10');
       await Promise.allSettled(
         APP_WARM_ASSETS.map(async (url) => {
           const matched = await cache.match(url);
@@ -324,18 +324,20 @@ export async function prepareAppForInstall(): Promise<void> {
   }
 }
 
-export async function waitForNativePrompt(timeoutMs = 1400): Promise<boolean> {
-  if (!sharedDeferredPrompt && typeof window !== 'undefined' && window.__nkcDeferredInstallPrompt) {
+export function hasNativePrompt(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (!sharedDeferredPrompt && window.__nkcDeferredInstallPrompt) {
     sharedDeferredPrompt = window.__nkcDeferredInstallPrompt;
   }
-  if (sharedDeferredPrompt) return true;
+  return !!sharedDeferredPrompt;
+}
+
+export async function waitForNativePrompt(timeoutMs = 1400): Promise<boolean> {
+  if (hasNativePrompt()) return true;
   return new Promise((resolve) => {
     const start = Date.now();
     const timer = window.setInterval(() => {
-      if (!sharedDeferredPrompt && window.__nkcDeferredInstallPrompt) {
-        sharedDeferredPrompt = window.__nkcDeferredInstallPrompt;
-      }
-      if (sharedDeferredPrompt) {
+      if (hasNativePrompt()) {
         window.clearInterval(timer);
         resolve(true);
         return;

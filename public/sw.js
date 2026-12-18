@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mauritania-apps-v9';
+const CACHE_NAME = 'mauritania-apps-v10';
 const PRECACHE_URLS = [
   '/',
   '/?source=pwa',
@@ -77,11 +77,15 @@ self.addEventListener('fetch', (event) => {
 
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
-  if (url.pathname === '/vector-promo.html' && url.searchParams.has('download')) {
+  if (
+    (url.pathname === '/vector-promo.html' ||
+      url.pathname === '/signature-promo.html') &&
+    url.searchParams.has('download')
+  ) {
     return;
   }
 
-  // Navigation requests: network-first with cached start_url fallback for full standalone WebAPK support
+  // Navigation requests: network-first with cached start_url fallback for standalone PWA support
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req, {cache: 'no-store'})

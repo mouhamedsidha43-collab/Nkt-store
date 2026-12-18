@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" style="color-scheme: only light; background-color: #F2F4F7; color: #0A1D13;">
+<html lang="ar" dir="rtl" data-theme="light" data-color-scheme="light" style="color-scheme: only light; forced-color-adjust: none; background-color: #F2F4F7; color: #0A1D13;">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -16,12 +16,17 @@
       try {
         document.documentElement.style.setProperty('color-scheme', 'only light', 'important');
         document.documentElement.style.setProperty('forced-color-adjust', 'none', 'important');
+        if (/SamsungBrowser/i.test(navigator.userAgent || '')) {
+          document.documentElement.classList.add('samsung-browser');
+        }
       } catch (e) {}
     </script>
     <style>
       :root, html, body, #root {
         color-scheme: only light !important;
         forced-color-adjust: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
         background-color: #F2F4F7 !important;
         color: #0A1D13 !important;
       }

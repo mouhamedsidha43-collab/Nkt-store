@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import {PUBLIC_STORE_URL} from '../data/storeData';
 import {
+  hasNativePrompt,
   prepareAppForInstall,
   reportRealInstall,
   usePWAInstall,
@@ -26,25 +27,29 @@ type InstallFlowPhase =
   | 'idle'
   | 'preparing'
   | 'awaiting_browser_confirm'
+  | 'prompt_ready_tap'
   | 'installed'
   | 'dismissed'
   | 'guided_ready';
 
 function getProgressStatusText(progress: number, phase: InstallFlowPhase): string {
   if (phase === 'installed') {
-    return 'تم تثبيت التطبيق بنجاح على هاتفك! ✓';
+    return 'تم تثبيت تطبيق الويب (PWA) على الشاشة الرئيسية بنجاح! ✓';
   }
   if (phase === 'awaiting_browser_confirm') {
-    return 'اضغط «تثبيت» في نافذة المتصفح لإكمال التثبيت...';
+    return 'اضغط «تثبيت / إضافة» في نافذة المتصفح لإكمال التثبيت...';
+  }
+  if (phase === 'prompt_ready_tap') {
+    return 'اكتمل التجهيز 100% — اضغط «تثبيت الآن» لإضافته للشاشة الرئيسية';
   }
   if (phase === 'dismissed') {
     return 'تم إلغاء نافذة التثبيت — يمكنك المحاولة مجدداً';
   }
   if (phase === 'guided_ready') {
-    return 'اكتمل التجهيز 100% — خطوة أخيرة لإضافة التطبيق لشاشة هاتفك';
+    return 'اكتمل التجهيز 100% — خطوة أخيرة لإضافة التطبيق للشاشة الرئيسية';
   }
   if (progress < 30) {
-    return 'جاري تجهيز ملفات التطبيق...';
+    return 'جاري تجهيز تطبيق الويب (PWA)...';
   }
   if (progress < 62) {
     return 'جاري تحميل الأيقونات والواجهة...';
@@ -138,58 +143,91 @@ export function PWAInstallButton({variant = 'banner'}: PWAInstallButtonProps) {
     });
   };
 
+  const runDirectBrowserPwaPrompt = async (runId: number) => {
+    setPhase('awaiting_browser_confirm');
+    // IMPORTANT: Call triggerNativeInstall() immediately before any await so the
+    // browser's transient user-activation gesture is preserved for prompt().
+    const outcomePromise = triggerNativeInstall();
+    void animateProgressTo(85, 18, runId);
+    const outcome = await outcomePromise;
+    if (flowRunIdRef.current !== runId) return;
+
+    if (outcome === 'accepted') {
+      await animateProgressTo(100, 12, runId);
+      if (flowRunIdRef.current !== runId) return;
+      setProgress(100);
+      setPhase('installed');
+      return;
+    }
+
+    if (outcome === 'dismissed') {
+      clearProgressTimer();
+      setPhase('dismissed');
+      return;
+    }
+
+    await animateProgressTo(100, 14, runId);
+    if (flowRunIdRef.current !== runId) return;
+    setProgress(100);
+    setPhase('guided_ready');
+  };
+
   const startInstallWithWhiteProgress = async () => {
     const runId = ++flowRunIdRef.current;
     clearProgressTimer();
     setShowOverlay(true);
     setManualConfirmed(false);
     setCopiedLink(false);
+
+    // If browser PWA prompt is already available, invoke it immediately inside the
+    // user's click gesture while animating the white line!
+    if (!isInIframe && hasNativePrompt()) {
+      setProgress(12);
+      void prepareAppForInstall();
+      await runDirectBrowserPwaPrompt(runId);
+      return;
+    }
+
     setPhase('preparing');
     setProgress(1);
 
-    // Phase 1: Warm cache + SW in parallel with smooth 1 -> 74% white bar
+    // Warm SW + cache in parallel with smooth 1 -> 100% white bar and listen for prompt
     const warmPromise = prepareAppForInstall();
-    await animateProgressTo(74, 22, runId);
+    const promptWaitPromise = isInIframe
+      ? Promise.resolve(false)
+      : waitForNativePrompt(1500);
+
+    await animateProgressTo(78, 18, runId);
     if (flowRunIdRef.current !== runId) return;
 
-    await Promise.race([
-      warmPromise,
-      new Promise((resolve) => setTimeout(resolve, 600)),
+    const [, promptReady] = await Promise.all([
+      Promise.race([
+        warmPromise,
+        new Promise((resolve) => setTimeout(resolve, 400)),
+      ]),
+      promptWaitPromise,
     ]);
     if (flowRunIdRef.current !== runId) return;
 
-    // Wait up to 1.4s for Chrome's native WebAPK prompt right after SW warms
-    const promptReady = !isInIframe && (await waitForNativePrompt(1400));
-    if (flowRunIdRef.current !== runId) return;
-
-    if (promptReady) {
-      await animateProgressTo(84, 24, runId);
-      if (flowRunIdRef.current !== runId) return;
-
-      setPhase('awaiting_browser_confirm');
-      const outcome = await triggerNativeInstall();
-      if (flowRunIdRef.current !== runId) return;
-
-      if (outcome === 'accepted') {
-        await animateProgressTo(100, 14, runId);
-        if (flowRunIdRef.current !== runId) return;
-        setProgress(100);
-        setPhase('installed');
-        return;
-      }
-
-      if (outcome === 'dismissed') {
-        setPhase('dismissed');
-        return;
-      }
-    }
-
-    // Fallback (iOS Safari / In-App WebView / Iframe / Manual Android Menu):
-    // Smoothly complete the white line all the way to 100%, then display 1-tap action!
-    await animateProgressTo(100, 16, runId);
+    await animateProgressTo(100, 12, runId);
     if (flowRunIdRef.current !== runId) return;
     setProgress(100);
+
+    if (promptReady && !isInIframe && hasNativePrompt()) {
+      setPhase('prompt_ready_tap');
+      return;
+    }
+
     setPhase('guided_ready');
+  };
+
+  const handleConfirmPromptTap = async () => {
+    const runId = ++flowRunIdRef.current;
+    if (hasNativePrompt()) {
+      await runDirectBrowserPwaPrompt(runId);
+    } else {
+      setPhase('guided_ready');
+    }
   };
 
   const handleClose = () => {
@@ -262,7 +300,7 @@ export function PWAInstallButton({variant = 'banner'}: PWAInstallButtonProps) {
                     شركة موريتانيا للتطبيقات
                   </p>
                   <p className="text-xs text-slate-600">
-                    ثبّت التطبيق على هاتفك الآن ليفتح كتطبيق مستقل كامل بدون متصفح
+                    ثبّت تطبيق الويب (PWA) على الشاشة الرئيسية مباشرة بدون تحميل أي ملفات
                   </p>
                 </div>
               </div>
@@ -308,7 +346,7 @@ export function PWAInstallButton({variant = 'banner'}: PWAInstallButtonProps) {
                       تثبيت شركة موريتانيا للتطبيقات
                     </h3>
                     <p className="text-xs text-white/80">
-                      تطبيق كامل مستقل للشاشة الرئيسية (بدون شريط متصفح)
+                      تثبيت مباشر كتطبيق ويب (PWA) على الشاشة الرئيسية
                     </p>
                   </div>
                 </div>
@@ -377,6 +415,22 @@ export function PWAInstallButton({variant = 'banner'}: PWAInstallButtonProps) {
                 </div>
               )}
 
+              {phase === 'prompt_ready_tap' && (
+                <div className="space-y-3 text-center">
+                  <div className="rounded-2xl border border-[#006233]/20 bg-[#ECFDF5] p-3.5 text-xs leading-relaxed text-[#004A26]">
+                    تطبيق الويب (PWA) جاهز للإضافة مباشرة على الشاشة الرئيسية من المتصفح.
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void handleConfirmPromptTap()}
+                    className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#006233] px-4 py-3 font-display text-sm font-extrabold text-white shadow-sm hover:bg-[#004A26]"
+                  >
+                    <Download className="h-4 w-4 text-[#FFC400]" aria-hidden="true" />
+                    <span>تثبيت التطبيق على الشاشة الرئيسية الآن</span>
+                  </button>
+                </div>
+              )}
+
               {phase === 'installed' && (
                 <div className="space-y-4 text-center">
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#ECFDF5] text-[#006233]">
@@ -386,10 +440,10 @@ export function PWAInstallButton({variant = 'banner'}: PWAInstallButtonProps) {
                     <h4 className="font-display text-base font-extrabold text-[#0A1D13]">
                       {manualConfirmed
                         ? 'مبارك! تم تسجيل تثبيت التطبيق بنجاح ✓'
-                        : 'تم تثبيت التطبيق الكامل بنسبة 100% ✓'}
+                        : 'تم تثبيت تطبيق الويب (PWA) بنسبة 100% ✓'}
                     </h4>
                     <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                      ستجد أيقونة «موريتانيا» الآن على هاتفك، وعند فتحها سيعمل كتطبيق كامل مستقل بدون شريط المتصفح.
+                      ستجد أيقونة «موريتانيا» الآن على شاشتك الرئيسية، وعند فتحها سيعمل كتطبيق مستقل مباشرة من المتصفح.
                     </p>
                   </div>
                   <button
@@ -520,7 +574,7 @@ export function PWAInstallButton({variant = 'banner'}: PWAInstallButtonProps) {
                   ) : (
                     <>
                       <div className="rounded-xl border border-[#006233]/20 bg-[#ECFDF5] p-3 text-xs leading-relaxed text-[#004A26]">
-                        لتنزيله <strong>كتطبيق كامل مستقل</strong> (وليس رابط موقع)، اختر من قائمة المتصفح خيار <strong>«تثبيت التطبيق»</strong> وليس «إنشاء اختصار»:
+                        لتثبيت الموقع <strong>كتطبيق ويب (PWA)</strong> على الشاشة الرئيسية مباشرة من المتصفح بدون تحميل أي ملفات:
                       </div>
                       <ol className="space-y-2.5 text-xs leading-relaxed text-[#0A1D13] sm:text-sm">
                         <li className="rounded-xl bg-[#F5F8F6] p-3">
@@ -528,8 +582,8 @@ export function PWAInstallButton({variant = 'banner'}: PWAInstallButtonProps) {
                           <strong>(⋮)</strong> في أعلى الشاشة.
                         </li>
                         <li className="rounded-xl bg-[#F5F8F6] p-3">
-                          <strong className="text-[#006233]">2.</strong> اضغط{' '}
-                          <strong>«تثبيت التطبيق» (Install app)</strong> — أو داخل «إضافة إلى الشاشة الرئيسية» اختر <strong>«تثبيت»</strong> ليظهر تطبيقاً كاملاً في قائمة التطبيقات.
+                          <strong className="text-[#006233]">2.</strong> اختر{' '}
+                          <strong>«تثبيت التطبيق»</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong> وسيظهر مباشرة على شاشتك.
                         </li>
                       </ol>
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
