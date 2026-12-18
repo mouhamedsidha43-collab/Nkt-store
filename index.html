@@ -13,22 +13,208 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="موريتانيا" />
     <script>
-      try {
-        document.documentElement.style.setProperty('color-scheme', 'only light', 'important');
-        document.documentElement.style.setProperty('forced-color-adjust', 'none', 'important');
-        if (/SamsungBrowser/i.test(navigator.userAgent || '')) {
-          document.documentElement.classList.add('samsung-browser');
+      (function () {
+        try {
+          document.documentElement.style.setProperty('color-scheme', 'only light', 'important');
+          document.documentElement.style.setProperty('forced-color-adjust', 'none', 'important');
+          var ua = navigator.userAgent || '';
+          var isSamsung = /SamsungBrowser/i.test(ua);
+          if (isSamsung) {
+            document.documentElement.classList.add('samsung-browser');
+          }
+          var isAndroid = /Android/i.test(ua);
+          var isIOS = /iPhone|iPad|iPod/i.test(ua);
+          var isChrome;
+          if (!isAndroid || isIOS) {
+            // Never block iPhone, iPad, or Desktop computers
+            isChrome = true;
+          } else {
+            var nonChrome =
+              /SamsungBrowser|Edg\/|EdgA\/|EdgiOS\/|OPR\/|Opera|OPiOS\/|Firefox|FxiOS\/|YaBrowser|UCBrowser|DuckDuckGo|Vivaldi|MiuiBrowser|XiaoMi|HuaweiBrowser|HMSCore|QQBrowser|MicroMessenger|FBAN|FBAV|FB_IAB|Instagram|TikTok|BytedanceWebview|musical_ly|Snapchat|Telegram|WhatsApp|Line\/|PHX\/|Whale\/|; wv\)/i.test(ua);
+            var isBrave = typeof navigator.brave !== 'undefined';
+            var isAndroidWebView = /Version\/\d+\.\d+/i.test(ua) && /Chrome\//i.test(ua);
+            isChrome = !nonChrome && !isBrave && !isAndroidWebView && /Chrome\//i.test(ua);
+          }
+          window.__nkcIsChromeBrowser = isChrome;
+          if (!isChrome) {
+            document.documentElement.classList.add('nkc-chrome-blocked');
+          }
+        } catch (e) {
+          window.__nkcIsChromeBrowser = true;
         }
-      } catch (e) {}
+      })();
     </script>
     <style>
-      :root, html, body, #root {
+      :root, html, body, #root, #chrome-only-gate, #chrome-only-gate * {
         color-scheme: only light !important;
         forced-color-adjust: none !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+      }
+      :root, html, body, #root {
         background-color: #F2F4F7 !important;
         color: #0A1D13 !important;
+      }
+      html.nkc-chrome-blocked,
+      html.nkc-chrome-blocked body {
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        background-color: #F2F4F7 !important;
+        color: #0A1D13 !important;
+        font-family: "Alexandria", "Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif !important;
+      }
+      #chrome-only-gate {
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 2147483647 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 100dvh !important;
+        padding: 20px !important;
+        box-sizing: border-box !important;
+        overflow-y: auto !important;
+        background-color: #F2F4F7 !important;
+        background-image:
+          radial-gradient(50rem 28rem at 15% 10%, rgba(0, 98, 51, 0.08), transparent 65%),
+          radial-gradient(44rem 26rem at 85% 88%, rgba(255, 196, 0, 0.12), transparent 65%) !important;
+        color: #0A1D13 !important;
+        direction: rtl !important;
+      }
+      .nkc-gate-card {
+        width: 100% !important;
+        max-width: 440px !important;
+        background-color: #FFFFFF !important;
+        color: #0A1D13 !important;
+        border: 1px solid #DCE4DF !important;
+        border-top: 6px solid #006233 !important;
+        border-radius: 28px !important;
+        padding: 32px 24px 28px !important;
+        box-sizing: border-box !important;
+        text-align: center !important;
+        box-shadow: 0 22px 48px -20px rgba(10, 29, 19, 0.2) !important;
+      }
+      .nkc-gate-icon-wrap {
+        position: relative !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin: 0 auto 18px !important;
+      }
+      .nkc-gate-logo {
+        width: 84px !important;
+        height: 84px !important;
+        border-radius: 22px !important;
+        display: block !important;
+        border: 1px solid #E2E8F0 !important;
+        background-color: #FFFFFF !important;
+        box-shadow: 0 10px 24px -10px rgba(0, 98, 51, 0.35) !important;
+      }
+      .nkc-gate-brand {
+        margin: 0 0 10px !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        color: #006233 !important;
+      }
+      .nkc-gate-title {
+        margin: 0 0 12px !important;
+        font-size: 24px !important;
+        line-height: 1.45 !important;
+        font-weight: 800 !important;
+        color: #0A1D13 !important;
+      }
+      .nkc-gate-desc {
+        margin: 0 0 24px !important;
+        font-size: 14px !important;
+        line-height: 1.75 !important;
+        font-weight: 500 !important;
+        color: #334155 !important;
+      }
+      .nkc-gate-btn-primary {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        width: 100% !important;
+        min-height: 58px !important;
+        padding: 14px 20px !important;
+        box-sizing: border-box !important;
+        border: none !important;
+        border-radius: 18px !important;
+        background-color: #006233 !important;
+        color: #FFFFFF !important;
+        font-family: inherit !important;
+        font-size: 18px !important;
+        font-weight: 800 !important;
+        text-decoration: none !important;
+        cursor: pointer !important;
+        box-shadow: 0 10px 24px -8px rgba(0, 98, 51, 0.55) !important;
+        margin-bottom: 12px !important;
+      }
+      .nkc-gate-btn-primary:active {
+        background-color: #004A26 !important;
+        transform: scale(0.985) !important;
+      }
+      .nkc-gate-btn-secondary {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        width: 100% !important;
+        min-height: 50px !important;
+        padding: 12px 18px !important;
+        box-sizing: border-box !important;
+        border: 1.5px solid #006233 !important;
+        border-radius: 16px !important;
+        background-color: #ECFDF5 !important;
+        color: #004A26 !important;
+        font-family: inherit !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        cursor: pointer !important;
+      }
+      .nkc-gate-btn-secondary:active {
+        background-color: #D1FAE5 !important;
+      }
+      .nkc-gate-status {
+        margin: 12px 0 0 !important;
+        min-height: 20px !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        color: #006233 !important;
+      }
+      .nkc-gate-url {
+        margin: 14px 0 0 !important;
+        padding: 10px 12px !important;
+        border-radius: 12px !important;
+        background-color: #F8FAFC !important;
+        border: 1px solid #E2E8F0 !important;
+        color: #475569 !important;
+        font-size: 11px !important;
+        line-height: 1.5 !important;
+        direction: ltr !important;
+        word-break: break-all !important;
+        user-select: all !important;
+        -webkit-user-select: all !important;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root, html, body, #root, #chrome-only-gate {
+          background-color: #F2F4F7 !important;
+          color: #0A1D13 !important;
+        }
+        .nkc-gate-card {
+          background-color: #FFFFFF !important;
+          color: #0A1D13 !important;
+        }
+        .nkc-gate-btn-primary {
+          background-color: #006233 !important;
+          color: #FFFFFF !important;
+        }
+        .nkc-gate-btn-secondary {
+          background-color: #ECFDF5 !important;
+          color: #004A26 !important;
+        }
       }
     </style>
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -37,6 +223,7 @@
     <script>
       window.__nkcDeferredInstallPrompt = null;
       window.addEventListener('beforeinstallprompt', function (e) {
+        if (!window.__nkcIsChromeBrowser) return;
         e.preventDefault();
         window.__nkcDeferredInstallPrompt = e;
       });
@@ -55,7 +242,115 @@
   </head>
   <body style="color-scheme: only light; background-color: #F2F4F7; color: #0A1D13;" class="bg-[#F2F4F7] text-[#0A1D13] antialiased selection:bg-[#006233]/15 selection:text-[#004A26]">
     <div id="root"></div>
+    <script>
+      (function () {
+        if (window.__nkcIsChromeBrowser) return;
+        try {
+          var root = document.getElementById('root');
+          if (root) root.style.display = 'none';
+
+          var hostAndPath = window.location.host + window.location.pathname + window.location.search;
+          var intentUrl = 'intent://' + hostAndPath + '#Intent;scheme=https;package=com.android.chrome;end';
+          var currentUrl = window.location.href;
+
+          var gate = document.createElement('div');
+          gate.id = 'chrome-only-gate';
+          gate.setAttribute('role', 'dialog');
+          gate.setAttribute('aria-modal', 'true');
+          gate.setAttribute('aria-labelledby', 'nkc-gate-heading');
+
+          var card = document.createElement('div');
+          card.className = 'nkc-gate-card';
+
+          var iconWrap = document.createElement('div');
+          iconWrap.className = 'nkc-gate-icon-wrap';
+          var logo = document.createElement('img');
+          logo.className = 'nkc-gate-logo';
+          logo.src = '/pwa-192x192.png';
+          logo.alt = 'شركة موريتانيا للتطبيقات';
+          iconWrap.appendChild(logo);
+
+          var brand = document.createElement('p');
+          brand.className = 'nkc-gate-brand';
+          brand.textContent = 'شركة موريتانيا للتطبيقات';
+
+          var title = document.createElement('h1');
+          title.id = 'nkc-gate-heading';
+          title.className = 'nkc-gate-title';
+          title.textContent = 'هذا التطبيق يعمل في متصفح كروم فقط';
+
+          var desc = document.createElement('p');
+          desc.className = 'nkc-gate-desc';
+          desc.textContent = 'للحفاظ على الألوان الفاتحة الأصلية وتجربة التثبيت الكاملة، يرجى فتح الرابط في متصفح Google Chrome.';
+
+          var openBtn = document.createElement('a');
+          openBtn.id = 'nkc-open-chrome-btn';
+          openBtn.className = 'nkc-gate-btn-primary';
+          openBtn.href = intentUrl;
+          openBtn.textContent = 'افتح في كروم';
+
+          var copyBtn = document.createElement('button');
+          copyBtn.id = 'nkc-copy-link-btn';
+          copyBtn.className = 'nkc-gate-btn-secondary';
+          copyBtn.type = 'button';
+          copyBtn.textContent = 'نسخ الرابط';
+
+          var status = document.createElement('p');
+          status.id = 'nkc-copy-status';
+          status.className = 'nkc-gate-status';
+          status.setAttribute('aria-live', 'polite');
+
+          var urlBox = document.createElement('p');
+          urlBox.className = 'nkc-gate-url';
+          urlBox.textContent = currentUrl;
+
+          copyBtn.addEventListener('click', function () {
+            function showCopied() {
+              copyBtn.textContent = 'تم نسخ الرابط ✓';
+              status.textContent = 'تم نسخ الرابط بنجاح — افتح كروم والصقه في شريط العنوان.';
+              window.setTimeout(function () {
+                copyBtn.textContent = 'نسخ الرابط';
+              }, 2600);
+            }
+            function fallbackCopy() {
+              try {
+                var ta = document.createElement('textarea');
+                ta.value = currentUrl;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                ta.setSelectionRange(0, currentUrl.length);
+                var ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (ok) {
+                  showCopied();
+                  return;
+                }
+              } catch (err) {}
+              status.textContent = 'حدد الرابط أدناه وانسخه يدوياً ثم افتحه في متصفح كروم.';
+            }
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+              navigator.clipboard.writeText(currentUrl).then(showCopied).catch(fallbackCopy);
+            } else {
+              fallbackCopy();
+            }
+          });
+
+          card.appendChild(iconWrap);
+          card.appendChild(brand);
+          card.appendChild(title);
+          card.appendChild(desc);
+          card.appendChild(openBtn);
+          card.appendChild(copyBtn);
+          card.appendChild(status);
+          card.appendChild(urlBox);
+          gate.appendChild(card);
+          document.body.appendChild(gate);
+        } catch (e) {}
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
