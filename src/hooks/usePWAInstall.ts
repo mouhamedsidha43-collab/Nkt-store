@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useState} from 'react';
+import {registerSW} from 'virtual:pwa-register';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -24,10 +25,10 @@ const CUSTOMER_TOKEN_KEY = 'nkc_customer_token_v1';
 
 const APP_WARM_ASSETS = [
   '/',
-  '/?source=pwa',
   '/manifest.json',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
+  '/pwa-maskable-192x192.png',
   '/pwa-maskable-512x512.png',
   '/apple-touch-icon.png',
   '/icon.svg',
@@ -237,10 +238,21 @@ function initGlobalListeners() {
   }
 
   if ('serviceWorker' in navigator) {
-    void navigator.serviceWorker
-      .register('/sw.js', {scope: '/'})
-      .then((reg) => reg.update().catch(() => {}))
-      .catch(() => {});
+    try {
+      registerSW({
+        immediate: true,
+        onRegisteredSW(_swUrl, registration) {
+          if (registration) {
+            void registration.update().catch(() => {});
+          }
+        },
+      });
+    } catch {
+      void navigator.serviceWorker
+        .register('/sw.js', {scope: '/'})
+        .then((reg) => reg.update().catch(() => {}))
+        .catch(() => {});
+    }
   }
 
   const handleBeforeInstallPrompt = (e: Event) => {
@@ -291,7 +303,10 @@ export async function prepareAppForInstall(): Promise<void> {
 
   if ('serviceWorker' in navigator) {
     try {
-      const reg = await navigator.serviceWorker.register('/sw.js', {scope: '/'});
+      const existing = await navigator.serviceWorker.getRegistration('/');
+      const reg =
+        existing ||
+        (await navigator.serviceWorker.register('/sw.js', {scope: '/'}));
       await Promise.race([
         navigator.serviceWorker.ready,
         new Promise((resolve) => setTimeout(resolve, 1100)),

@@ -4,6 +4,7 @@ import fs from 'fs';
 import {Features, transform as lightningTransform} from 'lightningcss';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {VitePWA} from 'vite-plugin-pwa';
 
 const LEGACY_CSS_TARGETS = {
   chrome: 85 << 16,
@@ -24,6 +25,118 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      VitePWA({
+        registerType: 'autoUpdate',
+        injectRegister: null,
+        filename: 'sw.js',
+        manifestFilename: 'manifest.json',
+        includeAssets: [
+          'apple-touch-icon.png',
+          'icon.svg',
+          'pwa-192x192.png',
+          'pwa-512x512.png',
+          'pwa-maskable-192x192.png',
+          'pwa-maskable-512x512.png',
+        ],
+        manifest: {
+          id: '/',
+          name: 'شركة موريتانيا للتطبيقات',
+          short_name: 'موريتانيا',
+          description:
+            'شركة موريتانيا للتطبيقات - اشترِ تطبيقك الجاهز أو صمم فكرتك الخاصة واحسب تكلفتها فورا.',
+          start_url: '/',
+          scope: '/',
+          display: 'standalone',
+          orientation: 'portrait',
+          dir: 'rtl',
+          lang: 'ar',
+          theme_color: '#006233',
+          background_color: '#F2F4F7',
+          prefer_related_applications: false,
+          categories: ['business', 'shopping', 'productivity'],
+          launch_handler: {
+            client_mode: 'focus-existing',
+          },
+          icons: [
+            {
+              src: '/pwa-192x192.png',
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any',
+            },
+            {
+              src: '/pwa-512x512.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any',
+            },
+            {
+              src: '/pwa-maskable-192x192.png',
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'maskable',
+            },
+            {
+              src: '/pwa-maskable-512x512.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'maskable',
+            },
+          ],
+        },
+        workbox: {
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          globIgnores: [
+            '**/assets/aistudio/**',
+            '**/signature-promo.html',
+            '**/vector-promo.html',
+          ],
+          cleanupOutdatedCaches: true,
+          clientsClaim: true,
+          skipWaiting: true,
+          navigateFallback: '/index.html',
+          navigateFallbackDenylist: [
+            /^\/api\//,
+            /\/signature-promo\.html/,
+            /\/vector-promo\.html/,
+          ],
+          runtimeCaching: [
+            {
+              urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'google-fonts-cache',
+                expiration: {
+                  maxEntries: 10,
+                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
+              urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'gstatic-fonts-cache',
+                expiration: {
+                  maxEntries: 10,
+                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+          ],
+        },
+        devOptions: {
+          enabled: true,
+          type: 'module',
+          navigateFallback: 'index.html',
+        },
+      }),
       // Downlevel modern oklch/oklab CSS colors to standard hex/rgb while
       // preserving exact `color-scheme: only light` syntax so Chrome Auto Dark stays opted out.
       {

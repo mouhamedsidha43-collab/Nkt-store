@@ -1,10 +1,10 @@
 const CACHE_NAME = 'mauritania-apps-v10';
 const PRECACHE_URLS = [
   '/',
-  '/?source=pwa',
   '/manifest.json',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
+  '/pwa-maskable-192x192.png',
   '/pwa-maskable-512x512.png',
   '/apple-touch-icon.png',
   '/icon.svg',

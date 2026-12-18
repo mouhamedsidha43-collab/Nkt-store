@@ -2790,10 +2790,16 @@ async function startServer() {
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {
     app.use((req, res, next) => {
-      if (req.path === '/manifest.json') {
-        res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+      if (
+        req.path === '/manifest.json' ||
+        req.path === '/manifest.webmanifest'
+      ) {
+        res.setHeader(
+          'Content-Type',
+          'application/manifest+json; charset=utf-8'
+        );
         res.setHeader('Cache-Control', 'no-cache');
-      } else if (req.path === '/sw.js') {
+      } else if (req.path === '/sw.js' || req.path === '/dev-sw.js') {
         res.setHeader('Service-Worker-Allowed', '/');
         res.setHeader('Cache-Control', 'no-cache');
       } else if (
